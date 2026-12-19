@@ -401,6 +401,269 @@
       font-size: 12px;
     }
 
+    .invitation {
+      padding: 9px;
+      border: 0;
+      border-radius: 28px;
+      background: rgba(235, 226, 211, .25);
+      box-shadow: 0 30px 90px rgba(43,13,22,.32);
+    }
+
+    .paper {
+      min-height: 820px;
+      border-radius: 20px;
+      background:
+        repeating-linear-gradient(18deg, transparent 0 31px, rgba(115,95,68,.018) 32px 33px),
+        radial-gradient(circle at 50% 76%, rgba(255,255,255,.9), transparent 38%),
+        #fbfaf5;
+    }
+
+    .paper::before {
+      inset: 22px;
+      border: 1px solid rgba(156,132,92,.22);
+      border-radius: 13px;
+    }
+
+    .paper::after {
+      inset: 29px;
+      border: 0;
+      border-radius: 9px;
+    }
+
+    .paper > .ornament,
+    .paper > h1,
+    .paper > .invite-copy,
+    .paper > .names,
+    .paper > .rule,
+    .paper > .venue,
+    .paper > .address,
+    .paper > .wax-seal,
+    .paper > .actions,
+    .paper > .countdown,
+    .paper > .quran-player,
+    .paper > .video-help,
+    .paper > .date,
+    .paper > .time,
+    .paper > .verse {
+      display: none;
+    }
+
+    .reference-card {
+      position: relative;
+      z-index: 4;
+      min-height: 798px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      direction: rtl;
+    }
+
+    .envelope-fold {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.1), transparent),
+        #eee8dc;
+    }
+
+    .envelope-fold::before,
+    .envelope-fold::after {
+      position: absolute;
+      bottom: -106px;
+      width: 72%;
+      height: 225px;
+      content: "";
+      background: #f8f6ef;
+      border: 1px solid rgba(129,106,70,.13);
+    }
+
+    .envelope-fold::before {
+      right: -70px;
+      transform: rotate(38deg);
+      transform-origin: bottom right;
+    }
+
+    .envelope-fold::after {
+      left: -70px;
+      transform: rotate(-38deg);
+      transform-origin: bottom left;
+    }
+
+    .invitation-monogram {
+      position: relative;
+      z-index: 3;
+      margin-top: 58px;
+      color: #7a1721;
+      font-family: "Amiri", serif;
+      font-size: clamp(60px, 16vw, 92px);
+      line-height: 1;
+      letter-spacing: -5px;
+      text-shadow: 0 2px 0 rgba(93,18,27,.08);
+    }
+
+    .invitation-kicker {
+      position: relative;
+      z-index: 3;
+      margin: 18px 0 0;
+      color: #7a1721;
+      font-family: "Amiri", serif;
+      font-size: clamp(18px, 4.5vw, 25px);
+    }
+
+    .invitation-names {
+      position: relative;
+      z-index: 3;
+      margin: 34px 0 0;
+      color: #7a1721;
+      font-family: "Amiri", serif;
+      font-size: clamp(48px, 11vw, 68px);
+      line-height: 1.08;
+    }
+
+    .invitation-names .love-mark {
+      margin: 0 13px;
+      color: #9a2a31;
+      font-family: "Amiri", serif;
+      font-size: .72em;
+    }
+
+    .reference-seal {
+      position: relative;
+      z-index: 3;
+      width: 126px;
+      height: 126px;
+      margin: 42px auto 34px;
+      border: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 28%, #b94b55 0 3%, transparent 18%),
+        radial-gradient(circle, #8a1e29 0 58%, #65131e 59% 68%, #a52c35 69% 72%, #5a1019 73%);
+      box-shadow:
+        0 12px 20px rgba(74,23,36,.22),
+        inset 0 0 0 5px rgba(74,10,18,.22),
+        inset 0 0 18px rgba(255,255,255,.09);
+      transform: rotate(-6deg);
+    }
+
+    .reference-seal::before,
+    .reference-seal::after {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      content: "";
+    }
+
+    .reference-seal::before {
+      top: 24px;
+      width: 52px;
+      height: 52px;
+      border: 2px solid #c67972;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 8px #7a1721;
+    }
+
+    .reference-seal::after {
+      top: 52px;
+      width: 36px;
+      height: 29px;
+      border-radius: 60% 60% 45% 45%;
+      background:
+        radial-gradient(ellipse at 50% 10%, #c35b5f 0 18%, transparent 19%),
+        linear-gradient(90deg, transparent 48%, #c35b5f 49% 52%, transparent 53%);
+    }
+
+    .reference-details {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      margin-top: auto;
+      padding: 0 18px 28px;
+      color: #7a1721;
+    }
+
+    .details-row {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      align-items: start;
+      gap: 8px;
+      width: 100%;
+      margin: 0 auto 18px;
+    }
+
+    .detail {
+      min-height: 82px;
+      font-family: "Amiri", serif;
+    }
+
+    .detail + .detail {
+      border-right: 2px solid #7a1721;
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .detail-value {
+      display: block;
+      margin-top: 2px;
+      font-size: clamp(27px, 7vw, 38px);
+      line-height: 1;
+    }
+
+    .detail-year {
+      display: block;
+      margin-top: 5px;
+      font-size: 18px;
+    }
+
+    .location-pin {
+      display: block;
+      margin: 8px auto 0;
+      color: #7a1721;
+      font-size: 30px;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .location-name {
+      display: block;
+      margin-top: 12px;
+      font-family: "Amiri", serif;
+      font-size: clamp(19px, 4.5vw, 26px);
+      line-height: 1.45;
+    }
+
+    .reference-actions {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .reference-verse {
+      position: relative;
+      z-index: 3;
+      margin: 12px 0 -18px;
+      color: #8b5b4e;
+      font-family: "Amiri", serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .reference-card .video-preview,
+    .reference-card .quran-player {
+      display: none;
+    }
+
     @keyframes arrive {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
@@ -432,33 +695,40 @@
   </div>
   <main class="invitation">
     <article class="paper">
-      <div class="ornament" aria-hidden="true">❧ ✦ ❧</div>
-      <p class="eyebrow">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
-      <h1>بكل الحب والفرح</h1>
-      <p class="invite-copy">يتشرّف أحمد ومايا بدعوتكم لمشاركتهما أجمل ليلة،<br>وحضور حفل زفافهما.</p>
-      <p class="verse">﴿ وَجَعَلْنَا بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾<br>سورة الروم · الآية 21</p>
-      <div class="names" aria-label="أحمد ومايا">
-        أحمد الشامي
-        <span class="ampersand" aria-hidden="true">&amp;</span>
-        مايا عباس
+      <div class="reference-card">
+        <div class="envelope-fold" aria-hidden="true"></div>
+        <div class="invitation-monogram" aria-label="دعوة زفاف">دعوة زفاف</div>
+        <p class="invitation-kicker">تتشرف بدعوتكم لحضور حفل زفافنا</p>
+        <p class="invitation-names">أحمد <span class="love-mark">&amp;</span> مايا</p>
+        <p class="reference-verse">﴿ وَجَعَلْنَا بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+        <div class="reference-seal" aria-label="ختم زفاف أحمد ومايا"></div>
+        <div class="reference-details">
+          <div class="details-row">
+            <div class="detail">
+              <span class="detail-label">يوم</span>
+              <span class="detail-value">الجمعة</span>
+            </div>
+            <div class="detail">
+              <span class="detail-value">25</span>
+              <span class="detail-label">ديسمبر</span>
+              <span class="detail-year">2026</span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">الساعة</span>
+              <span class="detail-value">6:00 مساءً</span>
+            </div>
+          </div>
+          <a class="location-pin" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%AC%D8%B1%D8%A7%D9%86%D8%AF+%D8%A8%D9%84%D8%A7%D8%B2%D8%A7%D8%8C+%D9%86%D8%A7%D8%AF%D9%8A+%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9%D8%8C+%D8%AF%D9%85%D9%8A%D8%A7%D8%B7" target="_blank" rel="noopener noreferrer" aria-label="فتح الموقع على خرائط Google">●</a>
+          <a class="location-name" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%AC%D8%B1%D8%A7%D9%86%D8%AF+%D8%A8%D9%84%D8%A7%D8%B2%D8%A7%D8%8C+%D9%86%D8%A7%D8%AF%D9%8A+%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9%D8%8C+%D8%AF%D9%85%D9%8A%D8%A7%D8%B7" target="_blank" rel="noopener noreferrer">دمياط ، نادي الشرطة<br>جراند بلازا</a>
+        </div>
+        <div class="reference-actions">
+          <button class="button secondary" id="make-video" type="button">تحميل فيديو الدعوة</button>
+        </div>
+        <canvas class="video-preview" id="reel" width="360" height="640" aria-label="معاينة فيديو الدعوة"></canvas>
+        <audio class="quran-player" id="quran-player" controls preload="none" crossorigin="anonymous" aria-label="تلاوة الآية القرآنية">
+          <source src="https://everyayah.com/data/Alafasy_128kbps/030021.mp3" type="audio/mpeg">
+        </audio>
       </div>
-      <div class="rule"></div>
-      <p class="date">25 ديسمبر 2026</p>
-      <p class="time">الساعة السادسة مساءً</p>
-      <p class="venue"><a href="https://www.google.com/maps/search/?api=1&amp;query=%D8%AC%D8%B1%D8%A7%D9%86%D8%AF+%D8%A8%D9%84%D8%A7%D8%B2%D8%A7%D8%8C+%D9%86%D8%A7%D8%AF%D9%8A+%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9%D8%8C+%D8%AF%D9%85%D9%8A%D8%A7%D8%B7" target="_blank" rel="noopener noreferrer" aria-label="فتح موقع جراند بلازا على خرائط Google">جراند بلازا</a></p>
-      <p class="address">نادي الشرطة · دمياط</p>
-      <div class="ornament" aria-hidden="true">✦</div>
-      <div class="actions">
-        <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%AC%D8%B1%D8%A7%D9%86%D8%AF+%D8%A8%D9%84%D8%A7%D8%B2%D8%A7%D8%8C+%D9%86%D8%A7%D8%AF%D9%8A+%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9%D8%8C+%D8%AF%D9%85%D9%8A%D8%A7%D8%B7" target="_blank" rel="noopener noreferrer">الموقع على الخريطة</a>
-        <button class="button secondary" id="make-video" type="button">تحميل فيديو الدعوة</button>
-      </div>
-      <p class="countdown" id="countdown" aria-live="polite"></p>
-      <div class="wax-seal" aria-label="طابع زفاف أحمد ومايا"><span>أ &amp; م</span></div>
-      <canvas class="video-preview" id="reel" width="360" height="640" aria-label="معاينة فيديو الدعوة"></canvas>
-      <audio class="quran-player" id="quran-player" controls preload="none" crossorigin="anonymous" aria-label="تلاوة الآية القرآنية">
-        <source src="https://everyayah.com/data/Alafasy_128kbps/030021.mp3" type="audio/mpeg">
-      </audio>
-      <p class="video-help">فيديو عمودي أنيق بألوان البرغندي والبيج، جاهز للمشاركة.</p>
     </article>
   </main>
   <script>
@@ -492,11 +762,39 @@
     function drawFrame(progress) {
       const w = canvas.width;
       const h = canvas.height;
-      const burgundy = context.createLinearGradient(0, 0, w, h);
-      burgundy.addColorStop(0, "#6a2638");
-      burgundy.addColorStop(1, "#2b0d16");
-      context.fillStyle = burgundy;
+      context.fillStyle = "#fbfaf5";
       context.fillRect(0, 0, w, h);
+
+      context.save();
+      context.globalAlpha = .92;
+      context.fillStyle = "#ede7da";
+      context.fillRect(0, 0, w, h * .34);
+      context.fillStyle = "#fdfcf8";
+      context.beginPath();
+      context.moveTo(0, h * .34);
+      context.lineTo(w / 2, h * .50);
+      context.lineTo(w, h * .34);
+      context.closePath();
+      context.fill();
+      context.restore();
+
+      context.textAlign = "center";
+      context.direction = "rtl";
+      context.fillStyle = "#7a1721";
+      context.font = "bold 58px Amiri, serif";
+      context.fillText("دعوة زفاف", w / 2, h * .13);
+
+      context.fillStyle = "#7a1721";
+      context.font = "21px Amiri, serif";
+      context.fillText("تتشرف بدعوتكم لحضور حفل زفافنا", w / 2, h * .20);
+
+      context.fillStyle = "#7a1721";
+      context.font = "bold 44px Amiri, serif";
+      context.fillText("أحمد  &  مايا", w / 2, h * .29);
+
+      context.fillStyle = "#8b5b4e";
+      context.font = "16px Amiri, serif";
+      context.fillText("﴿ وَجَعَلْنَا بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾", w / 2, h * .35);
 
       if (progress < .20) {
         const envelopeProgress = Math.min(1, progress / .16);
@@ -546,51 +844,38 @@
       context.restore();
 
       context.save();
-      context.translate(w * .77, h * .87);
+      context.translate(w / 2, h * .48);
       context.rotate(-.14);
-      context.strokeStyle = "#d5b77e";
+      context.fillStyle = "#7a1721";
+      context.beginPath();
+      context.arc(0, 0, 32, 0, Math.PI * 2);
+      context.fill();
+      context.strokeStyle = "#b94b55";
       context.lineWidth = 2;
       context.beginPath();
-      context.arc(0, 0, 31, 0, Math.PI * 2);
+      context.arc(0, 0, 26, 0, Math.PI * 2);
       context.stroke();
-      context.strokeStyle = "rgba(213,183,126,.55)";
-      context.lineWidth = 1;
-      context.beginPath();
-      context.arc(0, 0, 25, 0, Math.PI * 2);
-      context.stroke();
-      context.fillStyle = "#f5ecd9";
-      context.font = "23px Amiri, serif";
-      context.textAlign = "center";
-      context.fillText("أ & م", 0, 8);
       context.restore();
 
-      context.textAlign = "center";
-      context.direction = "rtl";
-      context.fillStyle = "#d5b77e";
-      context.font = "30px Amiri, serif";
-      context.fillText("❧  ✦  ❧", w / 2, h * .21);
-
       const messages = [
-        { at: .02, to: .25, text: "بكل الحب والفرح", font: "30px Amiri, serif", y: .34 },
-        { at: .16, to: .38, text: "﴿ وَجَعَلْنَا بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾", font: "18px Amiri, serif", y: .41 },
-        { at: .26, to: .52, text: "أحمد الشامي", font: "bold 38px Amiri, serif", y: .50 },
-        { at: .34, to: .61, text: "&", font: "28px serif", y: .57 },
-        { at: .44, to: .72, text: "مايا عباس", font: "bold 38px Amiri, serif", y: .64 },
-        { at: .62, to: .86, text: "25 ديسمبر 2026 · السادسة مساءً", font: "22px Amiri, serif", y: .73 },
-        { at: .76, to: 1, text: "جراند بلازا · نادي الشرطة · دمياط", font: "20px Cairo, sans-serif", y: .79 }
+        { at: .30, to: .52, text: "الجمعة", font: "19px Amiri, serif", y: .68, x: w * .18 },
+        { at: .34, to: .58, text: "25", font: "bold 36px Amiri, serif", y: .66, x: w * .50 },
+        { at: .34, to: .58, text: "ديسمبر 2026", font: "17px Amiri, serif", y: .72, x: w * .50 },
+        { at: .38, to: .62, text: "الساعة", font: "19px Amiri, serif", y: .68, x: w * .82 },
+        { at: .42, to: .70, text: "6:00 مساءً", font: "bold 20px Amiri, serif", y: .73, x: w * .82 },
+        { at: .58, to: .82, text: "●", font: "25px serif", y: .80, x: w / 2 },
+        { at: .62, to: 1, text: "دمياط · نادي الشرطة", font: "21px Amiri, serif", y: .86, x: w / 2 },
+        { at: .66, to: 1, text: "جراند بلازا", font: "bold 23px Amiri, serif", y: .91, x: w / 2 }
       ];
 
       for (const item of messages) {
         const opacity = Math.max(0, Math.min(1, (progress - item.at) * 9, (item.to - progress) * 9));
         context.globalAlpha = opacity;
-        context.fillStyle = item.text === "&" ? "#d5b77e" : "#f5ecd9";
+        context.fillStyle = "#7a1721";
         context.font = item.font;
-        context.fillText(item.text, w / 2, h * item.y);
+        context.fillText(item.text, item.x, h * item.y);
       }
       context.globalAlpha = 1;
-      context.fillStyle = "#d5b77e";
-      context.font = "22px Amiri, serif";
-      context.fillText("نتشرّف بحضوركم", w / 2, h * .89);
     }
 
     function animatePreview() {
