@@ -170,6 +170,152 @@
       z-index: 1;
     }
 
+    .envelope-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(113,44,61,.62), transparent 36%),
+        rgba(43,13,22,.96);
+      transition: opacity .9s ease, visibility .9s ease;
+    }
+
+    .envelope-stage.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(82vw, 390px);
+      height: min(52vw, 250px);
+      overflow: hidden;
+      border: 1px solid rgba(201,166,107,.78);
+      background: linear-gradient(145deg, #f7efdf, #dfcaa8);
+      box-shadow: 0 28px 70px rgba(0,0,0,.45);
+    }
+
+    .envelope::before,
+    .envelope::after {
+      position: absolute;
+      bottom: -1px;
+      width: 70%;
+      height: 72%;
+      content: "";
+      background: #e9dabd;
+      box-shadow: 0 0 1px rgba(74,23,36,.18);
+    }
+
+    .envelope::before {
+      left: -1px;
+      clip-path: polygon(0 100%, 0 0, 100% 100%);
+    }
+
+    .envelope::after {
+      right: -1px;
+      clip-path: polygon(100% 100%, 0 100%, 100% 0);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 3;
+      inset: -1px -1px auto;
+      height: 67%;
+      transform-origin: top;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(160deg, #f1e5cf, #dac39a);
+      filter: drop-shadow(0 4px 4px rgba(74,23,36,.12));
+      transition: transform 1.35s cubic-bezier(.4,.1,.25,1);
+    }
+
+    .envelope-stage.opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .opening-seal {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 44%;
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      border: 6px double #d0b47a;
+      border-radius: 50%;
+      color: #f1dfb5;
+      background:
+        radial-gradient(circle at 36% 30%, rgba(255,255,255,.18), transparent 20%),
+        radial-gradient(circle, #79283a 0 56%, #4a1724 57% 70%, #2b0d16 71%);
+      box-shadow: 0 12px 24px rgba(43,13,22,.38), inset 0 0 0 4px #351722;
+      font: 700 31px "Amiri", serif;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      animation: sealPulse 1.8s ease-in-out infinite;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .opening-seal span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .opening-seal::before {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(222,197,151,.7);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .envelope-stage.opening .opening-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.45) rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .envelope-stage.opening .envelope {
+      animation: envelopeLift 2.2s .55s ease forwards;
+    }
+
+    .open-hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18%;
+      z-index: 7;
+      color: #f5ecd9;
+      font-size: 14px;
+      letter-spacing: .02em;
+      text-align: center;
+      transition: opacity .3s ease;
+    }
+
+    .envelope-stage.opening .open-hint { opacity: 0; }
+
+    .quran-player {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 320px);
+      height: 36px;
+      margin: 18px auto 0;
+      accent-color: #4a1724;
+    }
+
+    @keyframes sealPulse {
+      0%,100% { box-shadow: 0 12px 24px rgba(43,13,22,.38), 0 0 0 0 rgba(201,166,107,.34), inset 0 0 0 4px #351722; }
+      50% { box-shadow: 0 12px 24px rgba(43,13,22,.38), 0 0 0 12px rgba(201,166,107,0), inset 0 0 0 4px #351722; }
+    }
+
+    @keyframes envelopeLift {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-38px) scale(.92); }
+    }
+
     .date {
       margin: 0;
       color: var(--wine);
@@ -275,6 +421,15 @@
   </style>
 </head>
 <body>
+  <div class="envelope-stage" id="envelope-stage" role="dialog" aria-label="فتح دعوة الزفاف">
+    <div class="envelope">
+      <div class="envelope-flap"></div>
+      <button class="opening-seal" id="open-envelope" type="button" aria-label="فتح الدعوة">
+        <span>أ &amp; م</span>
+      </button>
+    </div>
+    <p class="open-hint">اضغط على الختم لفتح الدعوة</p>
+  </div>
   <main class="invitation">
     <article class="paper">
       <div class="ornament" aria-hidden="true">❧ ✦ ❧</div>
@@ -300,6 +455,9 @@
       <p class="countdown" id="countdown" aria-live="polite"></p>
       <div class="wax-seal" aria-label="طابع زفاف أحمد ومايا"><span>أ &amp; م</span></div>
       <canvas class="video-preview" id="reel" width="360" height="640" aria-label="معاينة فيديو الدعوة"></canvas>
+      <audio class="quran-player" id="quran-player" controls preload="none" crossorigin="anonymous" aria-label="تلاوة الآية القرآنية">
+        <source src="https://everyayah.com/data/Alafasy_128kbps/030021.mp3" type="audio/mpeg">
+      </audio>
       <p class="video-help">فيديو عمودي أنيق بألوان البرغندي والبيج، جاهز للمشاركة.</p>
     </article>
   </main>
@@ -309,7 +467,15 @@
     const videoButton = document.getElementById("make-video");
     const canvas = document.getElementById("reel");
     const context = canvas.getContext("2d");
-    const duration = 15000;
+    const duration = 18000;
+    const envelopeStage = document.getElementById("envelope-stage");
+    const openEnvelope = document.getElementById("open-envelope");
+    const quranPlayer = document.getElementById("quran-player");
+
+    openEnvelope.addEventListener("click", () => {
+      envelopeStage.classList.add("opening");
+      setTimeout(() => envelopeStage.classList.add("opened"), 1800);
+    });
 
     function updateCountdown() {
       const remaining = weddingDate.getTime() - Date.now();
@@ -331,6 +497,41 @@
       burgundy.addColorStop(1, "#2b0d16");
       context.fillStyle = burgundy;
       context.fillRect(0, 0, w, h);
+
+      if (progress < .20) {
+        const envelopeProgress = Math.min(1, progress / .16);
+        const envelopeY = h * (.35 + .10 * (1 - envelopeProgress));
+        context.save();
+        context.translate(w / 2, envelopeY);
+        context.scale(.78 + envelopeProgress * .12, .78 + envelopeProgress * .12);
+        context.fillStyle = "#efdfc2";
+        context.strokeStyle = "#c9a66b";
+        context.lineWidth = 2;
+        context.fillRect(-145, -88, 290, 176);
+        context.strokeRect(-145, -88, 290, 176);
+        context.beginPath();
+        context.moveTo(-145, -88);
+        context.lineTo(0, 42);
+        context.lineTo(145, -88);
+        context.closePath();
+        context.fillStyle = "#dfcaa8";
+        context.fill();
+        context.stroke();
+        context.fillStyle = "#652232";
+        context.beginPath();
+        context.arc(0, 4, 43 * envelopeProgress, 0, Math.PI * 2);
+        context.fill();
+        context.strokeStyle = "#d5b77e";
+        context.lineWidth = 3;
+        context.beginPath();
+        context.arc(0, 4, 43 * envelopeProgress, 0, Math.PI * 2);
+        context.stroke();
+        context.fillStyle = "#f5ecd9";
+        context.textAlign = "center";
+        context.font = "bold 24px Amiri, serif";
+        context.fillText("أ & م", 0, 12);
+        context.restore();
+      }
 
       const pulse = .5 + Math.sin(progress * Math.PI * 4) * .035;
       context.save();
@@ -404,11 +605,36 @@
       videoButton.disabled = true;
       videoButton.textContent = "جارٍ تجهيز الفيديو…";
       const stream = canvas.captureStream(30);
+      let combinedStream = stream;
+      let audioContext;
+      let source;
+      let audioDestination;
+      let quranAudio;
+      try {
+        const response = await fetch(quranPlayer.querySelector("source").src);
+        if (response.ok) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          const data = await response.arrayBuffer();
+          const buffer = await audioContext.decodeAudioData(data);
+          quranAudio = audioContext.createBufferSource();
+          quranAudio.buffer = buffer;
+          source = quranAudio;
+          audioDestination = audioContext.createMediaStreamDestination();
+          source.connect(audioDestination);
+          source.connect(audioContext.destination);
+          combinedStream = new MediaStream([
+            ...stream.getVideoTracks(),
+            ...audioDestination.stream.getAudioTracks()
+          ]);
+        }
+      } catch (_) {
+        combinedStream = stream;
+      }
       const mimeType = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
         .find(type => MediaRecorder.isTypeSupported(type));
       if (!mimeType) throw new Error("تعذّر بدء تسجيل الفيديو في هذا المتصفح.");
 
-      const recorder = new MediaRecorder(stream, { mimeType });
+      const recorder = new MediaRecorder(combinedStream, { mimeType });
       const chunks = [];
       recorder.ondataavailable = event => {
         if (event.data.size) chunks.push(event.data);
@@ -419,6 +645,10 @@
       });
 
       recorder.start();
+      if (source) {
+        await audioContext.resume();
+        source.start();
+      }
       const started = performance.now();
       await new Promise(resolve => {
         function recordFrame(now) {
