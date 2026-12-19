@@ -458,6 +458,16 @@
       direction: rtl;
     }
 
+    .reference-card::before {
+      position: absolute;
+      z-index: 0;
+      inset: 220px 25px 160px;
+      background: url("couple.png") center 35% / contain no-repeat;
+      content: "";
+      opacity: .2;
+      pointer-events: none;
+    }
+
     .envelope-fold {
       position: absolute;
       z-index: 1;
@@ -509,10 +519,12 @@
     .invitation-kicker {
       position: relative;
       z-index: 3;
+      max-width: 470px;
       margin: 18px 0 0;
       color: #7a1721;
       font-family: "Amiri", serif;
-      font-size: clamp(18px, 4.5vw, 25px);
+      font-size: clamp(17px, 4vw, 22px);
+      line-height: 1.65;
     }
 
     .invitation-names {
@@ -652,11 +664,12 @@
     .reference-verse {
       position: relative;
       z-index: 3;
+      max-width: 470px;
       margin: 12px 0 -18px;
       color: #8b5b4e;
       font-family: "Amiri", serif;
-      font-size: 15px;
-      line-height: 1.5;
+      font-size: 16px;
+      line-height: 1.65;
     }
 
     .reference-card .video-preview,
@@ -688,7 +701,7 @@
     <div class="envelope">
       <div class="envelope-flap"></div>
       <button class="opening-seal" id="open-envelope" type="button" aria-label="فتح الدعوة">
-        <span>أ &amp; م</span>
+        <span>افتحي</span>
       </button>
     </div>
     <p class="open-hint">اضغط على الختم لفتح الدعوة</p>
@@ -698,9 +711,9 @@
       <div class="reference-card">
         <div class="envelope-fold" aria-hidden="true"></div>
         <div class="invitation-monogram" aria-label="دعوة زفاف">دعوة زفاف</div>
-        <p class="invitation-kicker">تتشرف بدعوتكم لحضور حفل زفافنا</p>
+        <p class="invitation-kicker">بقلوبٍ يملؤها الامتنان، نتشرف بدعوتكم لمشاركتنا فرحة عقد قراننا وحفل زفافنا، راجين من الله أن يبارك خطانا ويجمعنا على خير.</p>
         <p class="invitation-names">أحمد <span class="love-mark">&amp;</span> مايا</p>
-        <p class="reference-verse">﴿ وَجَعَلْنَا بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+        <p class="reference-verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
         <div class="reference-seal" aria-label="ختم زفاف أحمد ومايا"></div>
         <div class="reference-details">
           <div class="details-row">
@@ -715,7 +728,7 @@
             </div>
             <div class="detail">
               <span class="detail-label">الساعة</span>
-              <span class="detail-value">6:00 مساءً</span>
+              <span class="detail-value">6:30 مساءً</span>
             </div>
           </div>
           <a class="location-pin" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%AC%D8%B1%D8%A7%D9%86%D8%AF+%D8%A8%D9%84%D8%A7%D8%B2%D8%A7%D8%8C+%D9%86%D8%A7%D8%AF%D9%8A+%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9%D8%8C+%D8%AF%D9%85%D9%8A%D8%A7%D8%B7" target="_blank" rel="noopener noreferrer" aria-label="فتح الموقع على خرائط Google">●</a>
@@ -732,8 +745,6 @@
     </article>
   </main>
   <script>
-    const weddingDate = new Date("2026-12-25T18:00:00+02:00");
-    const countdown = document.getElementById("countdown");
     const videoButton = document.getElementById("make-video");
     const canvas = document.getElementById("reel");
     const context = canvas.getContext("2d");
@@ -746,18 +757,6 @@
       envelopeStage.classList.add("opening");
       setTimeout(() => envelopeStage.classList.add("opened"), 1800);
     });
-
-    function updateCountdown() {
-      const remaining = weddingDate.getTime() - Date.now();
-      if (remaining <= 0) {
-        countdown.textContent = "نتمنى لكم ليلة مليئة بالفرح";
-        return;
-      }
-      const days = Math.floor(remaining / 86400000);
-      const hours = Math.floor((remaining % 86400000) / 3600000);
-      const minutes = Math.floor((remaining % 3600000) / 60000);
-      countdown.textContent = `باقي ${days} يومًا و${hours} ساعة و${minutes} دقيقة`;
-    }
 
     function drawFrame(progress) {
       const w = canvas.width;
@@ -827,7 +826,7 @@
         context.fillStyle = "#f5ecd9";
         context.textAlign = "center";
         context.font = "bold 24px Amiri, serif";
-        context.fillText("أ & م", 0, 12);
+        context.fillText("دعوة", 0, 12);
         context.restore();
       }
 
@@ -862,7 +861,7 @@
         { at: .34, to: .58, text: "25", font: "bold 36px Amiri, serif", y: .66, x: w * .50 },
         { at: .34, to: .58, text: "ديسمبر 2026", font: "17px Amiri, serif", y: .72, x: w * .50 },
         { at: .38, to: .62, text: "الساعة", font: "19px Amiri, serif", y: .68, x: w * .82 },
-        { at: .42, to: .70, text: "6:00 مساءً", font: "bold 20px Amiri, serif", y: .73, x: w * .82 },
+        { at: .42, to: .70, text: "6:30 مساءً", font: "bold 20px Amiri, serif", y: .73, x: w * .82 },
         { at: .58, to: .82, text: "●", font: "25px serif", y: .80, x: w / 2 },
         { at: .62, to: 1, text: "دمياط · نادي الشرطة", font: "21px Amiri, serif", y: .86, x: w / 2 },
         { at: .66, to: 1, text: "جراند بلازا", font: "bold 23px Amiri, serif", y: .91, x: w / 2 }
@@ -972,8 +971,6 @@
       });
     });
 
-    updateCountdown();
-    setInterval(updateCountdown, 60000);
     document.fonts.ready.then(animatePreview);
   </script>
 </body>
