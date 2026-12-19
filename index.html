@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a1724">
+  <meta name="description" content="دعوة زفاف أحمد ومايا - 25 ديسمبر 2026">
+  <title>دعوة زفاف أحمد ومايا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --wine: #4a1724;
+      --wine-dark: #2b0d16;
+      --cream: #f5ecd9;
+      --gold: #c9a66b;
+      --ink: #351722;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 12%, #712c3d 0, transparent 48%),
+        linear-gradient(145deg, var(--wine), var(--wine-dark));
+      font-family: "Cairo", sans-serif;
+    }
+
+    .invitation {
+      position: relative;
+      width: min(100%, 620px);
+      padding: 12px;
+      border: 1px solid rgba(201, 166, 107, .72);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, .35);
+      animation: arrive 1.1s ease both;
+    }
+
+    .paper {
+      position: relative;
+      min-height: 750px;
+      padding: 66px 34px 46px;
+      overflow: hidden;
+      text-align: center;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, rgba(255,255,255,.82), transparent 55%),
+        var(--cream);
+    }
+
+    .paper::before, .paper::after {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(155, 116, 62, .53);
+      content: "";
+      pointer-events: none;
+    }
+
+    .paper::after {
+      inset: 20px;
+      border-color: rgba(155, 116, 62, .18);
+    }
+
+    .ornament {
+      position: relative;
+      z-index: 1;
+      color: #a77b43;
+      font-size: 25px;
+      letter-spacing: 12px;
+    }
+
+    .eyebrow {
+      margin: 24px 0 16px;
+      color: #825d3e;
+      font-size: 14px;
+      letter-spacing: .12em;
+    }
+
+    h1, .names, .date {
+      font-family: "Amiri", serif;
+      font-weight: 400;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 7vw, 42px);
+    }
+
+    .names {
+      margin: 17px 0 20px;
+      color: var(--wine);
+      font-size: clamp(48px, 11vw, 68px);
+      line-height: 1.3;
+    }
+
+    .ampersand {
+      display: block;
+      margin: -4px 0;
+      color: #a77b43;
+      font-size: 35px;
+      line-height: 1;
+    }
+
+    .invite-copy {
+      margin: 0 auto;
+      max-width: 430px;
+      color: #654b3e;
+      font-size: 16px;
+      line-height: 2;
+    }
+
+    .rule {
+      width: 120px;
+      height: 1px;
+      margin: 26px auto;
+      background: linear-gradient(90deg, transparent, #b48b55, transparent);
+    }
+
+    .date {
+      margin: 0;
+      color: var(--wine);
+      font-size: 34px;
+    }
+
+    .time {
+      margin: 1px 0 20px;
+      color: #775a42;
+      font-size: 17px;
+    }
+
+    .venue {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .address {
+      margin: 3px 0 20px;
+      color: #775a42;
+      font-size: 15px;
+    }
+
+    .actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      min-height: 48px;
+      padding: 11px 20px;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      color: var(--cream);
+      background: var(--wine);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #612031; }
+    .button.secondary { color: var(--wine); background: transparent; }
+    .button.secondary:hover { background: rgba(201,166,107,.13); }
+    .button:disabled { cursor: wait; opacity: .7; }
+
+    .countdown {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0 0;
+      color: #846b50;
+      font-size: 13px;
+    }
+
+    .video-preview {
+      width: min(100%, 300px);
+      margin: 30px auto 0;
+      display: block;
+      border: 1px solid rgba(201,166,107,.65);
+      background: var(--wine-dark);
+    }
+
+    .video-help {
+      margin: 8px 0 0;
+      color: #775a42;
+      font-size: 12px;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 18px 12px; }
+      .paper { min-height: 700px; padding: 52px 25px 36px; }
+      .eyebrow { font-size: 12px; }
+      .invite-copy { font-size: 14px; }
+      .actions { margin-top: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="invitation">
+    <article class="paper">
+      <div class="ornament" aria-hidden="true">❧ ✦ ❧</div>
+      <p class="eyebrow">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+      <h1>بكل الحب والفرح</h1>
+      <p class="invite-copy">يتشرّف أحمد ومايا بدعوتكم لمشاركتهما أجمل ليلة،<br>وحضور حفل زفافهما.</p>
+      <div class="names" aria-label="أحمد ومايا">
+        أحمد الشامي
+        <span class="ampersand" aria-hidden="true">&amp;</span>
+        مايا عباس
+      </div>
+      <div class="rule"></div>
+      <p class="date">25 ديسمبر 2026</p>
+      <p class="time">الساعة السادسة مساءً</p>
+      <p class="venue">جراند بلازا</p>
+      <p class="address">نادي الشرطة · دمياط</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+      <div class="actions">
+        <a class="button" href="https://www.google.com/maps/search/?api=1&query=جراند+بلازا+نادي+الشرطة+دمياط" target="_blank" rel="noopener noreferrer">الموقع على الخريطة</a>
+        <button class="button secondary" id="make-video" type="button">تحميل فيديو الدعوة</button>
+      </div>
+      <p class="countdown" id="countdown" aria-live="polite"></p>
+      <canvas class="video-preview" id="reel" width="360" height="640" aria-label="معاينة فيديو الدعوة"></canvas>
+      <p class="video-help">فيديو عمودي أنيق بألوان البرغندي والبيج، جاهز للمشاركة.</p>
+    </article>
+  </main>
+  <script>
+    const weddingDate = new Date("2026-12-25T18:00:00+02:00");
+    const countdown = document.getElementById("countdown");
+    const videoButton = document.getElementById("make-video");
+    const canvas = document.getElementById("reel");
+    const context = canvas.getContext("2d");
+    const duration = 15000;
+
+    function updateCountdown() {
+      const remaining = weddingDate.getTime() - Date.now();
+      if (remaining <= 0) {
+        countdown.textContent = "نتمنى لكم ليلة مليئة بالفرح";
+        return;
+      }
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      countdown.textContent = `باقي ${days} يومًا و${hours} ساعة و${minutes} دقيقة`;
+    }
+
+    function drawFrame(progress) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const burgundy = context.createLinearGradient(0, 0, w, h);
+      burgundy.addColorStop(0, "#6a2638");
+      burgundy.addColorStop(1, "#2b0d16");
+      context.fillStyle = burgundy;
+      context.fillRect(0, 0, w, h);
+
+      const pulse = .5 + Math.sin(progress * Math.PI * 4) * .035;
+      context.save();
+      context.translate(w / 2, h / 2);
+      context.scale(pulse, pulse);
+      context.strokeStyle = "rgba(201,166,107,.8)";
+      context.lineWidth = 2;
+      context.strokeRect(-w * .42, -h * .43, w * .84, h * .86);
+      context.strokeStyle = "rgba(201,166,107,.32)";
+      context.lineWidth = 1;
+      context.strokeRect(-w * .395, -h * .405, w * .79, h * .81);
+      context.restore();
+
+      context.textAlign = "center";
+      context.direction = "rtl";
+      context.fillStyle = "#d5b77e";
+      context.font = "30px Amiri, serif";
+      context.fillText("❧  ✦  ❧", w / 2, h * .21);
+
+      const messages = [
+        { at: .02, to: .25, text: "بكل الحب والفرح", font: "30px Amiri, serif", y: .34 },
+        { at: .20, to: .50, text: "أحمد الشامي", font: "bold 38px Amiri, serif", y: .45 },
+        { at: .32, to: .61, text: "&", font: "28px serif", y: .52 },
+        { at: .42, to: .72, text: "مايا عباس", font: "bold 38px Amiri, serif", y: .60 },
+        { at: .60, to: .86, text: "25 ديسمبر 2026 · السادسة مساءً", font: "22px Amiri, serif", y: .72 },
+        { at: .75, to: 1, text: "جراند بلازا · نادي الشرطة · دمياط", font: "20px Cairo, sans-serif", y: .80 }
+      ];
+
+      for (const item of messages) {
+        const opacity = Math.max(0, Math.min(1, (progress - item.at) * 9, (item.to - progress) * 9));
+        context.globalAlpha = opacity;
+        context.fillStyle = item.text === "&" ? "#d5b77e" : "#f5ecd9";
+        context.font = item.font;
+        context.fillText(item.text, w / 2, h * item.y);
+      }
+      context.globalAlpha = 1;
+      context.fillStyle = "#d5b77e";
+      context.font = "22px Amiri, serif";
+      context.fillText("نتشرّف بحضوركم", w / 2, h * .89);
+    }
+
+    function animatePreview() {
+      drawFrame((performance.now() % duration) / duration);
+      requestAnimationFrame(animatePreview);
+    }
+
+    async function createVideo() {
+      if (!canvas.captureStream || !window.MediaRecorder) {
+        throw new Error("تسجيل الفيديو غير مدعوم في هذا المتصفح.");
+      }
+      videoButton.disabled = true;
+      videoButton.textContent = "جارٍ تجهيز الفيديو…";
+      const stream = canvas.captureStream(30);
+      const mimeType = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
+        .find(type => MediaRecorder.isTypeSupported(type));
+      if (!mimeType) throw new Error("تعذّر بدء تسجيل الفيديو في هذا المتصفح.");
+
+      const recorder = new MediaRecorder(stream, { mimeType });
+      const chunks = [];
+      recorder.ondataavailable = event => {
+        if (event.data.size) chunks.push(event.data);
+      };
+      const stopped = new Promise((resolve, reject) => {
+        recorder.onstop = resolve;
+        recorder.onerror = () => reject(new Error("تعذّر تسجيل الفيديو."));
+      });
+
+      recorder.start();
+      const started = performance.now();
+      await new Promise(resolve => {
+        function recordFrame(now) {
+          drawFrame(Math.min(1, (now - started) / duration));
+          if (now - started >= duration) {
+            recorder.stop();
+            resolve();
+          } else {
+            requestAnimationFrame(recordFrame);
+          }
+        }
+        requestAnimationFrame(recordFrame);
+      });
+      await stopped;
+      stream.getTracks().forEach(track => track.stop());
+
+      const video = new Blob(chunks, { type: mimeType });
+      const url = URL.createObjectURL(video);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "دعوة-زفاف-أحمد-ومايا.webm";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      videoButton.textContent = "تم تجهيز الفيديو";
+      setTimeout(() => {
+        videoButton.textContent = "تحميل فيديو الدعوة";
+        videoButton.disabled = false;
+      }, 2500);
+    }
+
+    videoButton.addEventListener("click", () => {
+      createVideo().catch(error => {
+        videoButton.disabled = false;
+        videoButton.textContent = "تحميل فيديو الدعوة";
+        window.alert(error.message);
+      });
+    });
+
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+    document.fonts.ready.then(animatePreview);
+  </script>
+</body>
+</html>
